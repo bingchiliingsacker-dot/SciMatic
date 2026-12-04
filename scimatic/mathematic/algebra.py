@@ -1,6 +1,6 @@
-
 import math
 import operator
+from ..logger import log
 
 from .errors import NegativeDiscriminantError, ComparisonError
 from ..utils.convenient_utils import Operator
@@ -19,13 +19,13 @@ def quadratic_equation(
     b: int | float,
     c: int | float,
     x: int | float,
-    print_result: bool = False
+    stdout: bool = False
 ) -> int | float:
 
     result = a * x**2 + b * x + c
 
-    if print_result:
-        print(result)
+    if stdout:
+        log._log_stdout(result)
 
     return result
 
@@ -34,47 +34,42 @@ def quadratic_formula(
     a: int | float,
     b: int | float,
     c: int | float,
-    print_result: bool = False,
-    vietas_formula: bool = False
+    stdout: bool = False,
+    stderr: bool = False
 ) -> tuple[float, float] | tuple[float, float, float, float]:
 
     if a == 0:
-        print('💥 SciMatic failed [E0102].')
-        print('☝️ Reason: Quadratic equations require a nonzero value for a. Otherwise, the equation is no longer quadratic.')
-        print('💡 Tip: Make sure parameter a is not equal to 0.')
-        print('🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/Math-Errors%5BE0101-E0200%5D/%5BE0102%5D.md')
-
+        if stderr:
+            log._log_stderr(
+                '💥 SciMatic failed [E0102].',
+                '☝️ Reason: Quadratic equations require a nonzero value for a. Otherwise, the equation is no longer quadratic.',
+                '💡 Tip: Make sure parameter a is not equal to 0.',
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/Math-Errors%5BE0101-E0200%5D/%5BE0102%5D.md'
+            )
         raise ZeroDivisionError(
-            'Attempted to divide by zero. Refer to the message above for more information.'
+            'Attempted to divide by zero. If you cannot figure out what went wrong, set stderr=True'
         )
 
     discriminant = b**2 - 4 * a * c
 
     if discriminant < 0:
-        print('💥 SciMatic failed [E0101].')
-        print(f'☝️ Reason: The discriminant is negative ({discriminant}), meaning the equation has no real-number solutions.')
-        print('💡 Tip: Consider changing the values of a, b, and c so that the discriminant is greater than or equal to 0.')
-        print('🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/Math-Errors%5BE0101-E0200%5D/%5BE0101%5D.md')
+        if stderr:
+            log._log_stderr(
+                '💥 SciMatic failed [E0101].',
+                f'☝️ Reason: The discriminant is negative ({discriminant}), meaning the equation has no real-number solutions.',
+                '💡 Tip: Consider changing the values of a, b, and c so that the discriminant is greater than or equal to 0.',
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/Math-Errors%5BE0101-E0200%5D/%5BE0101%5D.md'
+            )
 
         raise NegativeDiscriminantError(
-            'The given coefficients do not produce real roots. Refer to the message above for more information.'
+            'Discriminant is negative, so therefore the equation has no roots. If you cannot figure out what went wrong, set stderr=True'
         )
 
     x1 = (-b + math.sqrt(discriminant)) / (2 * a)
     x2 = (-b - math.sqrt(discriminant)) / (2 * a)
 
-    if print_result:
-        print(f'x = {x1}, x = {x2}')
-
-    if vietas_formula:
-        root_sum = x1 + x2
-        root_product = x1 * x2
-
-        if print_result:
-            print(f'x1 + x2 = {root_sum}')
-            print(f'x1 * x2 = {root_product}')
-
-        return x1, x2, root_sum, root_product
+    if stdout:
+        log._log_stdout(f'x = {x1}, x = {x2}')
 
     return x1, x2
 
@@ -84,19 +79,23 @@ def quadratic_inequality(
     b: int | float,
     c: int | float,
     symbol: Operator,
-    print_result: bool = False
+    stdout: bool = False,
+    stderr: bool = False
 ) -> tuple[str, float | None, float | None]:
 
     symbol_list = ['>', '<', '>=', '<=']
 
     if symbol not in symbol_list:
-        print('💥 SciMatic failed [E0602].')
-        print('☝️ Reason: The symbol parameter contains an invalid comparison operator.')
-        print(f'💡 Tip: Make sure the symbol is one of the following: {symbol_list}.')
-        print('🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/User-Errors%5BE0601-E0800%5D/%5BE0602%5D.md')
+        if stderr:
+            log._log_stderr(
+                '💥 SciMatic failed [E0602].',
+                '☝️ Reason: The symbol parameter contains an invalid comparison operator.',
+                f'💡 Tip: Make sure the symbol is one of the following: {symbol_list}.',
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/User-Errors%5BE0601-E0800%5D/%5BE0602%5D.md'
+            )
 
         raise ComparisonError(
-            'The symbol parameter contains an invalid comparison operator. Refer to the message above for more information.'
+            'The symbol parameter contains an invalid comparison operator. If you cannot figure out what went wrong, set stderr=True'
         )
 
     if a == 0:
@@ -119,8 +118,8 @@ def quadratic_inequality(
         else:
             solutions = 'No real solutions...'
 
-        if print_result:
-            print(solutions)
+        if stdout:
+            log._log_stdout(solutions)
 
         return solutions, None, None
 
@@ -148,8 +147,8 @@ def quadratic_inequality(
             else:
                 solutions = 'All real numbers are solutions...'
 
-        if print_result:
-            print(solutions)
+        if stdout:
+            log._log_stdout(solutions)
 
         return solutions, root, root
 
@@ -195,8 +194,8 @@ def quadratic_inequality(
         else:
             solutions = 'All real numbers are solutions...'
 
-        if print_result:
-            print(solutions)
+        if stdout:
+            log._log_stdout(solutions)
 
         return solutions, x1, x2
 
@@ -205,7 +204,7 @@ def pythagorean_theorem(
     a: int | float,
     b: int | float,
     c: int | float | None = None,
-    print_result: bool = True
+    stdout: bool = True
 ) -> tuple[bool, float] | float:
 
     c_squared = a**2 + b**2
@@ -218,15 +217,15 @@ def pythagorean_theorem(
             abs_tol=1e-9
         )
 
-        if print_result:
-            print(f'{c}^2 = {a}^2 + {b}^2')
-            print(output)
+        if stdout:
+            log._log_stdout(f'{c}^2 = {a}^2 + {b}^2')
+            log._log_stdout(output)
 
         return output, c_squared
 
     hypotenuse = math.sqrt(c_squared)
 
-    if print_result:
-        print(f'sqrt({a}^2 + {b}^2) = {hypotenuse}')
+    if stdout:
+        log._log_stdout(f'\u221a{a}^2 + {b}^2 = {hypotenuse}')
 
     return hypotenuse
