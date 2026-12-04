@@ -518,7 +518,7 @@ class Cache:
     def get(
         self,
         idx: int | None = None,
-        print_result: bool = False
+        stdout: bool = False
     ) -> Any | None:
 
         if idx is None:
@@ -551,7 +551,7 @@ class Cache:
                 if row is None:
                     return None
 
-                if print_result:
+                if stdout:
                     print(f'ID: {row[0]}')
                     print(f'Function: {row[1]}')
                     print(f'Arguments: {row[2]}')
@@ -588,7 +588,7 @@ class Cache:
             if row is None:
                 return None
 
-            if print_result:
+            if stdout:
                 print(f'ID: {row["id"]}')
                 print(f'Function: {row["function"]}')
                 print(f'Arguments: {row["arguments"]}')

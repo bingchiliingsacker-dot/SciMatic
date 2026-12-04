@@ -19,14 +19,14 @@ impl Vector {
     fn magnitude(
         &self,
         py: Python<'_>,
-        print_result: bool,
+        stdout: bool,
     ) -> PyResult<f64> {
         let x: f64 = self.x as f64;
         let y: f64 = self.y as f64;
 
         let output = (x.powi(2) + y.powi(2)).sqrt();
 
-        if print_result {
+        if stdout {
             let builtins = py.import("builtins")?;
             builtins.call_method1("print", (output,))?;
         }
@@ -37,7 +37,7 @@ impl Vector {
     fn normalize(
         &self,
         py: Python<'_>,
-        print_result: bool
+        stdout: bool
     ) -> PyResult<(f64, f64)> {
         let mg: f64 = self.magnitude(py, false)?;
         let x: f64 = self.x as f64;
@@ -51,7 +51,7 @@ impl Vector {
 
         let output: (f64, f64) = (x / mg, y / mg);
 
-        if print_result {
+        if stdout {
             let builtins = py.import("builtins")?;
             builtins.call_method1("print", (output,))?;
         }
@@ -62,7 +62,7 @@ impl Vector {
         &self,
         py: Python<'_>,
         other: &Vector,
-        print_result: bool
+        stdout: bool
     ) -> PyResult<f64> {
         let x1: f64 = self.x as f64;
         let y1: f64 = self.y as f64;
@@ -72,7 +72,7 @@ impl Vector {
 
         let output: f64 = x1x2 + y1y2;
 
-        if print_result {
+        if stdout {
             let builtins = py.import("builtins")?;
             builtins.call_method1("print", (output,))?;
         }
@@ -84,7 +84,7 @@ impl Vector {
         &self,
         py: Python<'_>,
         other: &Vector,
-        print_result: bool
+        stdout: bool
     ) -> PyResult<f64> {
         let x1: f64 = self.x as f64;
         let y1: f64 = self.y as f64;
@@ -94,7 +94,7 @@ impl Vector {
 
         let d: f64 = (x.powi(2) + y.powi(2)).sqrt();
 
-        if print_result {
+        if stdout {
             let builtins = py.import("builtins")?;
             builtins.call_method1("print", (d,))?;
         }
@@ -106,7 +106,7 @@ impl Vector {
         &self,
         py: Python<'_>,
         other: &Vector,
-        print_result: bool
+        stdout: bool
     ) -> PyResult<f64> {
         let dot: f64 = self.dot(py, other, false)?;
         let mag_a: f64 = self.magnitude(py, false)?;
@@ -121,7 +121,7 @@ impl Vector {
         let cosine: f64 = dot / (mag_a * mag_b);
         let angle: f64 = cosine.acos().to_degrees();
 
-        if print_result {
+        if stdout {
             let builtins = py.import("builtins")?;
             builtins.call_method1("print", (angle,))?;
         }
@@ -133,14 +133,14 @@ impl Vector {
         &self,
         py: Python<'_>,
         scalar: f64,
-        print_result: bool
+        stdout: bool
     ) -> PyResult<(f64, f64)> {
         let x: f64 = self.x as f64;
         let y: f64 = self.y as f64;
 
         let output: (f64, f64) = (x * scalar, y * scalar);
 
-        if print_result {
+        if stdout {
             let builtins = py.import("builtins")?;
             builtins.call_method1("print", (output,))?;
         }

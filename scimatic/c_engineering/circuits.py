@@ -4,12 +4,12 @@ def half_adder(
 	a: bool | int,
 	b: bool | int,
 	binary: bool = False,
-	print_result: bool = False
+	stdout: bool = False
 ) -> tuple[bool | int, bool | int]:
 	SUM = XOR(a, b, binary=binary)
 	COUT = AND(a, b, binary=binary)
 	
-	if print_result:
+	if stdout:
 		print(f'SUM: {SUM}')
 		print(f'COUT: {COUT}')
 	return SUM, COUT
@@ -19,7 +19,7 @@ def full_adder(
 	y: bool | int,
 	z: bool | int,
 	binary: bool = False,
-	print_result: bool = False
+	stdout: bool = False
 ) -> tuple[bool | int, bool | int]:
 	
 	#First step produces 4 variables a, b, c, d
@@ -35,7 +35,7 @@ def full_adder(
 	#Third step produces the carry-out(COUT)
 	COUT = OR(d, e, binary=binary)
 	
-	if print_result:
+	if stdout:
 		print(f'SUM: {SUM}')
 		print(f'COUT: {COUT}')
 	return SUM, COUT

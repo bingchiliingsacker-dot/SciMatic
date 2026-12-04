@@ -17,7 +17,7 @@ def fresh_convert_curr(
 	save_offline: bool = True,
 	use_offline_db: bool = False,
 	reset_db: bool = False,
-	print_result: bool = False
+	stdout: bool = False
 	) -> float | None:
 	
 	curr1 = curr1.upper()
@@ -31,13 +31,13 @@ def fresh_convert_curr(
 			cursor.execute('DELETE FROM saved_currencies')
 			conn.commit()
 		except sqlite3.OperationalError:
-			if print_result:
+			if stdout:
 				print('Database reset failed: Database does not exist yet.')
 			return None
 		finally:
 			conn.close()
 		
-		if print_result:
+		if stdout:
 			print('Database reset.')
 		return None
 	
@@ -54,7 +54,7 @@ def fresh_convert_curr(
 				)
 				
 		except sqlite3.OperationalError:
-			if print_result:
+			if stdout:
 				print('Database is empty and may need some initiation.')
 			conn.close()
 			return None
@@ -65,7 +65,7 @@ def fresh_convert_curr(
 			data = row[3]
 			output = data * money
 			
-			if print_result:
+			if stdout:
 				print(f'{money}{curr1} -> {output}{curr2}')
 			return output
 		else:
@@ -79,7 +79,7 @@ def fresh_convert_curr(
 		
 		data = response.json()['rate']
 	except requests.RequestException:
-		if print_result:
+		if stdout:
 			print('Something went wrong... Perhaps you misspelled something.')
 		return None
 	
@@ -103,7 +103,7 @@ def fresh_convert_curr(
 		
 	output = money * data
 	
-	if print_result:
+	if stdout:
 		print(f'{money}{curr1} -> {output}{curr2}')
 	return output
 
@@ -130,7 +130,7 @@ def cached_convert_curr(
 	money: float,
 	curr1: str,
 	curr2: str,
-	print_result: bool = True
+	stdout: bool = True
 	) -> float | None:
 		
 		curr1 = curr1.upper()
@@ -138,6 +138,6 @@ def cached_convert_curr(
 		
 		output = _convert_curr(money, curr1, curr2)
 		
-		if print_result:
+		if stdout:
 			print(f'{money}{curr1} -> {output}{curr2}')
 		return output

@@ -75,7 +75,7 @@ class PunnettSquare:
 
     def genotype_ratio(
             self,
-            print_result: bool = False
+            stdout: bool = False
     ) -> dict:
 
         raw = self.csv.read()
@@ -88,7 +88,7 @@ class PunnettSquare:
                 genotype = processed[j][i]
                 hashmap[genotype] = hashmap.get(genotype, 0) + 1
 
-        if print_result:
+        if stdout:
             print(hashmap)
         return hashmap
 
@@ -97,7 +97,7 @@ class PunnettSquare:
             dominant: dict | None,
             recessive: dict | None,
             bloodtype: bool = False,
-            print_result: bool = False
+            stdout: bool = False
     ) -> dict:
         if (dominant is None or recessive is None) and not bloodtype:
             print('💥 SciMatic failed.')
@@ -155,14 +155,14 @@ class PunnettSquare:
 
                 hashmap[trait] = hashmap.get(trait, 0) + 1
 
-        if print_result:
+        if stdout:
             print(hashmap)
         return hashmap
 
     def probability(
             self,
             genotype: str,
-            print_result: bool = False
+            stdout: bool = False
     ) -> float:
         raw = self.csv.read()
         processed = self.csv.deserialize(raw)
@@ -182,7 +182,7 @@ class PunnettSquare:
             else 0.0
         )
 
-        if print_result:
+        if stdout:
             print(f'Probability of {genotype}: {probability:.0%}')
 
         return probability
@@ -199,7 +199,7 @@ class DNA:
             self,
             max_iterations: int = 1_000_000,
             reverse_comp: bool = False,
-            print_result: bool = False
+            stdout: bool = False
     ) -> set:
         """Generate possible complementary DNA sequences."""
         base = {
@@ -280,8 +280,8 @@ class DNA:
                 for o in output
             }
 
-        if print_result:
-            print(output)
+        if stdout:
+            log._stdout(output)
 
         return output
 
@@ -290,7 +290,7 @@ class DNA:
             template: bool = False,
             max_iterations: int = 1_000_000,
             reverse_comp: bool = False,
-            print_result: bool = False
+            stdout: bool = False
     ) -> set:
         """Transcribe DNA into mRNA."""
         template_ = {
@@ -418,8 +418,8 @@ class DNA:
                 for o in output
             }
 
-        if print_result:
-            print(output)
+        if stdout:
+            log._stdout(output)
 
         return output
 
@@ -427,7 +427,7 @@ class DNA:
             self,
             template: bool = False,
             start_codon: bool = False,
-            print_result: bool = False
+            stdout: bool = False
     ) -> set:
         """Translate DNA into a protein sequence."""
         mrnas = self.DNA_to_mRNA(
@@ -486,7 +486,7 @@ class DNA:
 
             proteins.add(output)
 
-        if print_result:
+        if stdout:
             print(proteins)
 
         return proteins

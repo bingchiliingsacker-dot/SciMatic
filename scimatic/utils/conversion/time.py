@@ -18,7 +18,7 @@ def convert_time(
 	n: float,
 	t_sym1: str,
 	t_sym2: str,
-	print_result: bool = False
+	stdout: bool = False
 	) -> float:
 	
 	if t_sym1 not in TIME:
@@ -29,6 +29,6 @@ def convert_time(
 	value = n * TIME[t_sym1]
 	output = value / TIME[t_sym2]
 		
-	if print_result:
+	if stdout:
 		print(f'{n}{t_sym1} -> {output}{t_sym2}')
 	return output

@@ -2,12 +2,12 @@ use pyo3::prelude::*;
 use pyo3::types::PyList;
 
 #[pyfunction]
-#[pyo3(signature = (vectorbools, binary=false, print_result=false))]
+#[pyo3(signature = (vectorbools, binary=false, stdout=false))]
 pub fn flick(
     py: Python<'_>,
     vectorbools: Vec<Py<PyAny>>,
     binary: bool,
-    print_result: bool,
+    stdout: bool,
 ) -> PyResult<Py<PyList>> {
     let output = PyList::empty(py);
 
@@ -21,7 +21,7 @@ pub fn flick(
         }
     }
 
-    if print_result {
+    if stdout {
         let builtins = py.import("builtins")?;
         builtins.call_method1("print", (&output,))?;
     }

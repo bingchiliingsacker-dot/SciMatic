@@ -1,7 +1,7 @@
 def convert_temp(
 	t: float, te_sym1: str,
 	te_sym2: str,
-	print_result: bool = False
+	stdout: bool = False
 	) -> float:
 	
 	te_sym1 = te_sym1.lower()
@@ -68,6 +68,6 @@ def convert_temp(
 		else:
 			result = t * 9/4 + 491.67
 	
-	if print_result:
+	if stdout:
 		print(f'{t}{te_sym1} -> {result}{te_sym2}')
 	return result

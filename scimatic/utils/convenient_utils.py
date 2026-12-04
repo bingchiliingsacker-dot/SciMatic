@@ -46,7 +46,7 @@ class CreateParsable:
     def __init__(self, syntax):
         self.syntax = syntax
 
-    def parse_letter(self, print_result=False) -> list[str]:
+    def parse_letter(self, stdout=False) -> list[str]:
         output = []
 
         for s in self.syntax:
@@ -55,12 +55,12 @@ class CreateParsable:
 
             output.append(s)
 
-        if print_result:
-            print(output)
+        if stdout:
+            log._stdout(output)
 
         return output
 
-    def parse_word(self, print_result=False) -> list[str]:
+    def parse_word(self, stdout=False) -> list[str]:
         output = []
         word = ''
 
@@ -76,12 +76,12 @@ class CreateParsable:
         if word:
             output.append(word)
 
-        if print_result:
-            print(output)
+        if stdout:
+            log._stdout(output)
 
         return output
 
-    def parse_token(self, print_result=False, split_on='') -> list:
+    def parse_token(self, stdout=False, split_on='') -> list:
         	output = []
         	word = ''
 	        s = self.syntax
@@ -159,15 +159,15 @@ class CreateParsable:
 	
 	            i += 1
 	
-	        if print_result:
-	            print(output)
+	        if stdout:
+	            log._stdout(output)
 	
 	        return output
 
     def parse_kwargs(
             self,
             save_json: bool = False,
-            print_result: bool = False
+            stdout: bool = False
     ) -> dict:
 
         if self.syntax.find('=') == -1:
@@ -264,8 +264,8 @@ class CreateParsable:
                 del output['json']
                 json.dump(output, f)
 
-        if print_result:
-            print(output)
+        if stdout:
+            log._stdout(output)
 
         return output
 
@@ -282,7 +282,7 @@ def exponentiate_right(*args):
 def calculate(
         expression: str,
         verbose: bool = False,
-        print_result: bool = False
+        stdout: bool = False
 ) -> int | float | str | None:
 
     '''
@@ -290,12 +290,12 @@ def calculate(
     alternative to eval()
     '''
 
-    if verbose and not print_result:
-        print('Warning: print_result must be set to True if verbose.')
+    if verbose and not stdout:
+        print('Warning: stdout must be set to True if verbose.')
         return None
 
     if len(expression) <= 2:
-        if print_result:
+        if stdout:
             print(expression)
         try:
             int(expression)
@@ -317,7 +317,7 @@ def calculate(
 
     processor.extend(parsableobj.parse_token())
 
-    if verbose and print_result:
+    if verbose and stdout:
         print(f'Problem: {expression}')
         print('')
 
@@ -358,7 +358,7 @@ def calculate(
 
                 step += 1
 
-                if verbose and print_result:
+                if verbose and stdout:
                     print(
                         f'Step {step}: -{right_token} = {result}'
                     )
@@ -427,7 +427,7 @@ def calculate(
                 )
                 step += 1
 
-                if verbose and print_result:
+                if verbose and stdout:
                     print(
                         f"Step {step}: "
                         f"{'**'.join(map(str, tower))} = {result}"
@@ -454,7 +454,7 @@ def calculate(
 
             step += 1
 
-            if verbose and print_result:
+            if verbose and stdout:
                 print(
                     f'Step {step}: '
                     f'{left_token} {operator} {right_token} = {result}'
@@ -546,22 +546,22 @@ def calculate(
 
         return None
 
-    if print_result:
+    if stdout:
         print(f'Output: {output}')
     return output
 #---------------FACTORIAL---------------#
 def factorial(
 	n: int,
-	print_result: bool = False
+	stdout: bool = False
 ) -> int | None:
 
 	if n < 0:
-		if print_result:
+		if stdout:
 			print(None)
 		return
 	
 	if n == 0:
-		if print_result:
+		if stdout:
 			print(1)
 		return 1
 	
@@ -575,7 +575,7 @@ def factorial(
 			
 		output.append(integer)
 	
-	if print_result:
+	if stdout:
 		print(max(output))
 	return max(output)
 
@@ -583,7 +583,7 @@ def factorial(
 def int64_limit(
         unsigned: bool = False, 
         negative_value: bool = False,
-        print_result: bool = False
+        stdout: bool = False
 ) -> int:
 
         if unsigned:
@@ -592,14 +592,14 @@ def int64_limit(
         else:
                 output = 2**63 - 1 if not negative_value else -2**63
         
-        if print_result:
-        	print(output)
+        if stdout:
+        	log._stdout(output)
         return output
 
 def int32_limit(
         unsigned: bool = False, 
         negative_value: bool = False,
-        print_result: bool = False
+        stdout: bool = False
 ) -> int:
 
         if unsigned:
@@ -608,14 +608,14 @@ def int32_limit(
         else:
                 output = 2**31 - 1 if not negative_value else -2**31
         
-        if print_result:
-        	print(output)
+        if stdout:
+        	log._stdout(output)
         return output
 
 def int16_limit(
         unsigned: bool = False, 
         negative_value: bool = False,
-        print_result: bool = False
+        stdout: bool = False
 ) -> int:
 
         if unsigned:
@@ -624,14 +624,14 @@ def int16_limit(
         else:
                 output = 2**15 - 1 if not negative_value else -2**15
         
-        if print_result:
-        	print(output)
+        if stdout:
+        	log._stdout(output)
         return output
 
 def int8_limit(
         unsigned: bool = False, 
         negative_value: bool = False,
-        print_result: bool = False
+        stdout: bool = False
 ) -> int:
 
         if unsigned:
@@ -640,13 +640,13 @@ def int8_limit(
         else:
                 output = 2**7 - 1 if not negative_value else -2**7
         
-        if print_result:
-        	print(output)
+        if stdout:
+        	log._stdout(output)
         return output
 
 def pi(
         decimal: int | None = None,
-        print_result: bool = False
+        stdout: bool = False
 ) -> Decimal:
 
     getcontext().prec = 100
@@ -659,8 +659,8 @@ def pi(
     if decimal is None:
         output += processor
 
-        if print_result:
-            print(output)
+        if stdout:
+            log._stdout(output)
 
         return Decimal(output)
 
@@ -679,7 +679,7 @@ def pi(
 
     true_output += output
 
-    if print_result:
+    if stdout:
         print(true_output)
 
     return Decimal(true_output)

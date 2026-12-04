@@ -1,4 +1,4 @@
-def diff(*args, print_result: bool = False):
+def diff(*args, stdout: bool = False):
     output = 0
 
     for i, a in enumerate(args):
@@ -7,11 +7,11 @@ def diff(*args, print_result: bool = False):
             continue
         output -= a
 
-    if print_result:
-        print(output)
+    if stdout:
+        log._stdout(output)
     return output
 
-def prod(*args, print_result: bool = False):
+def prod(*args, stdout: bool = False):
     output = 0
 
     for i, a in enumerate(args):
@@ -20,11 +20,11 @@ def prod(*args, print_result: bool = False):
             continue
         output *= a
 
-    if print_result:
-        print(output)
+    if stdout:
+        log._stdout(output)
     return output
 
-def truediv(*args, print_result: bool = False):
+def truediv(*args, stdout: bool = False):
     output = 0
     for i, a in enumerate(args):
         if i == 0:
@@ -32,11 +32,11 @@ def truediv(*args, print_result: bool = False):
             continue
         output /= a
 
-    if print_result:
-        print(output)
+    if stdout:
+        log._stdout(output)
     return output
 
-def floordiv(*args, print_result: bool = False):
+def floordiv(*args, stdout: bool = False):
     output = 0
     for i, a in enumerate(args):
         if i == 0:
@@ -44,11 +44,11 @@ def floordiv(*args, print_result: bool = False):
             continue
         output /= a
 
-    if print_result:
-        print(output)
+    if stdout:
+        log._stdout(output)
     return output
 
-def modulo(*args, print_result: bool = False):
+def modulo(*args, stdout: bool = False):
     output = 0
     for i, a in enumerate(args):
         if i == 0:
@@ -56,7 +56,7 @@ def modulo(*args, print_result: bool = False):
             continue
         output %= a
 
-    if print_result:
-        print(output)
+    if stdout:
+        log._stdout(output)
     return output
 

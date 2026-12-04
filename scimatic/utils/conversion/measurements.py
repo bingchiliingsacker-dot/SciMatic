@@ -95,7 +95,7 @@ def convert_len(
 	n: float,
 	u_sym1: str,
 	u_sym2: str,
-	print_result: bool = False
+	stdout: bool = False
 	) -> float:
 	
 	if u_sym1 not in LENGTH_MEASURE:
@@ -106,7 +106,7 @@ def convert_len(
 	value = n * LENGTH_MEASURE[u_sym1]
 	output = value / LENGTH_MEASURE[u_sym2]
 		
-	if print_result:
+	if stdout:
 		print(f'{n}{u_sym1} -> {output}{u_sym2}')
 	return output
 	
@@ -114,7 +114,7 @@ def convert_area(
 	n: float,
 	u_sym1: str,
 	u_sym2: str,
-	print_result: bool = False
+	stdout: bool = False
 	) -> float:
 	
 	if u_sym1 not in AREA_MEASURE:
@@ -125,6 +125,6 @@ def convert_area(
 	value = n * AREA_MEASURE[u_sym1]
 	output = value / AREA_MEASURE[u_sym2]
 		
-	if print_result:
+	if stdout:
 		print(f'{n}{u_sym1} -> {output}{u_sym2}')
 	return output

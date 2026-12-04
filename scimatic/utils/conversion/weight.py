@@ -47,7 +47,7 @@ def convert_weight(
 	w: float,
 	w_sym1: str,
 	w_sym2: str,
-	print_result: bool = False
+	stdout: bool = False
 	) -> float:
 	
 	if w_sym1 not in WEIGHTS:
@@ -58,6 +58,6 @@ def convert_weight(
 	value = w * WEIGHTS[w_sym1]
 	output = value / WEIGHTS[w_sym2]
 
-	if print_result:
+	if stdout:
 		print(f'{w}{w_sym1} -> {output}{w_sym2}')
 	return output

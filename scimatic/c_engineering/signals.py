@@ -7,7 +7,7 @@ async def delay(
         vecbools: list[bool],
         seconds: float,
         binary: bool = False,
-        print_result: bool = False
+        stdout: bool = False
 ) -> list[bool | int]:
 
     start = time.perf_counter()
@@ -20,8 +20,8 @@ async def delay(
 
     await asyncio.sleep(max(0, seconds - elapsed))
     
-    if print_result:
-    	print(output)
+    if stdout:
+    	log._stdout(output)
     return output
 
 async def pulse(

@@ -50,7 +50,7 @@ def convert_bits(
 	b: int,
 	b_sym1,
 	b_sym2,
-	print_result=False
+	stdout=False
 	) -> float:
 	
 	if b_sym1 not in COMPUTER_BITS:
@@ -60,6 +60,6 @@ def convert_bits(
 	
 	output = b * COMPUTER_BITS[b_sym1] / COMPUTER_BITS[b_sym2]
 	
-	if print_result:
+	if stdout:
 		print(f'{b}{b_sym1} -> {output}{b_sym2}')
 	return output

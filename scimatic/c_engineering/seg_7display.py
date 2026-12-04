@@ -61,13 +61,13 @@ Format for 7-segment display:
 def display_to_7seg(
 	character: str,
 	binary: bool = False,
-	print_result: bool = False
+	stdout: bool = False
 ) -> tuple:
 	
 	try:
 		value = SEGMENTS[character.upper()]
 	except KeyError as e:
-		if print_result:
+		if stdout:
 			print(f'Key is not found {e}')
 			print('---AVAILABLE-CHARACTERS---')
 			for key in SEGMENTS.keys():
@@ -77,10 +77,10 @@ def display_to_7seg(
 	output = tuple(bool(x) for x in value)
 	
 	if binary:
-		if print_result:
+		if stdout:
 			print(value)
 		return value
 	
-	if print_result:
-		print(output)
+	if stdout:
+		log._stdout(output)
 	return output

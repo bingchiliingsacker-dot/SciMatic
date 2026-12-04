@@ -55,7 +55,7 @@ class CSV:
         self,
         matrix: Matrix,
         write_to_file: bool = False,
-        print_result: bool = False
+        stdout: bool = False
     ) -> str:
         output = ''
         true_output = ''
@@ -82,7 +82,7 @@ class CSV:
         if write_to_file:
             self.write(true_output)
 
-        if print_result:
+        if stdout:
             print(true_output)
 
         return true_output
@@ -91,7 +91,7 @@ class CSV:
     def deserialize(
         self,
         text: str,
-        print_result: bool = False
+        stdout: bool = False
     ) -> Matrix:
         processor = []
         output = []
@@ -143,17 +143,17 @@ class CSV:
             processor.append(word)
             output.append(processor)
 
-        if print_result:
-            print(output)
+        if stdout:
+            log._stdout(output)
 
         return output
 
     # Writing/reading
-    def read(self, print_result: bool = False) -> str:
+    def read(self, stdout: bool = False) -> str:
         with self.location.open('r') as file:
             contents = file.read()
 
-        if print_result:
+        if stdout:
             print(contents)
 
         return contents
@@ -165,7 +165,7 @@ class CSV:
     def rwrite(
         self,
         new_contents: str,
-        print_result: bool = False
+        stdout: bool = False
     ) -> str:
         with self.location.open('r+') as file:
             contents = file.read()
@@ -173,7 +173,7 @@ class CSV:
             file.write(new_contents)
             file.truncate()
 
-        if print_result:
+        if stdout:
             print(contents)
 
         return contents
@@ -181,14 +181,14 @@ class CSV:
     def wread(
         self,
         new_contents: str,
-        print_result: bool = True
+        stdout: bool = True
     ) -> str:
         with self.location.open('w+') as file:
             file.write(new_contents)
             file.seek(0)
             contents = file.read()
 
-        if print_result:
+        if stdout:
             print(contents)
 
         return contents
@@ -198,7 +198,7 @@ class CSV:
         self,
         new_row: Matrix | str,
         mode: str = 'w',
-        print_result: bool = False
+        stdout: bool = False
     ) -> str | None:
         if mode not in ['w', 'r+', 'w+']:
             print('💥 SciMatic failed.')
@@ -233,8 +233,8 @@ class CSV:
         else:
             output = self.wread(processor)
 
-        if print_result:
-            print(output)
+        if stdout:
+            log._stdout(output)
 
         return output
 
@@ -278,7 +278,7 @@ class CSV:
         self,
         new_col: Matrix | str,
         mode: str = 'w',
-        print_result: bool = False
+        stdout: bool = False
     ):
         if mode not in ['w', 'r+', 'w+']:
             print('💥 SciMatic failed.')
@@ -328,7 +328,7 @@ class CSV:
         if mode == 'w':
             self.write(raw)
 
-            if print_result:
+            if stdout:
                 print('Write successful!')
 
             return None
@@ -339,8 +339,8 @@ class CSV:
         else:
             output = self.wread(raw)
 
-        if print_result:
-            print(output)
+        if stdout:
+            log._stdout(output)
 
         return output
 

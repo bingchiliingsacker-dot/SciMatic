@@ -6,7 +6,7 @@ def wind_chill(
     t: float,
     v: float,
     temp: str = 'f',
-    print_result: bool = False
+    stdout: bool = False
 ) -> float:
     formula = 35.74 + (0.6215 * t) - (35.75 * v ** 0.16) + (0.4275 * t * v ** 0.16)
 
@@ -20,7 +20,7 @@ def wind_chill(
         raise ValueError('SI unit for temperature not found. Refer to the text above for more infirmation.')
     output = convert_temp(formula, 'f', temp)
 
-    if print_result:
+    if stdout:
         print(f'{output}{temp}')
     return output
 
@@ -29,7 +29,7 @@ def dew_point(
     t: float,
     rh: float,
     temp: str = 'c',
-    print_result: bool = False
+    stdout: bool = False
 ) -> float:
     if rh <= 0:
         print('💥 SciMatic failed.')
@@ -51,6 +51,6 @@ def dew_point(
         raise ValueError('SI unit for temperature not found. Refer to the text above for more infirmation.')
     output = convert_temp(td, 'c', temp)
 
-    if print_result:
+    if stdout:
         print(f'{output}{temp}')
     return output

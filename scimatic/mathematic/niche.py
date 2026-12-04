@@ -12,7 +12,7 @@ def fibonacci(
 
 def collatz(
 	value: int,
-	print_result: bool = False
+	stdout: bool = False
 ) -> list[int]:
 	
 	sequence = [value]
@@ -28,7 +28,7 @@ def collatz(
 		if new_value == 1:
 			break
 	
-	if print_result:
+	if stdout:
 		print(sequence)
 	return sequence
 

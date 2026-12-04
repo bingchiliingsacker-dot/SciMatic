@@ -2,11 +2,11 @@ use pyo3::prelude::*;
 use pyo3::types::PyList;
 
 #[pyfunction]
-#[pyo3(signature = (b, print_result=false))]
+#[pyo3(signature = (b, stdout=false))]
 pub fn convert_binary(
     py: Python<'_>,
     b: Vec<Py<PyAny>>,
-    print_result: bool,
+    stdout: bool,
 ) -> PyResult<Py<PyList>> {
     let output = PyList::empty(py);
 
@@ -30,7 +30,7 @@ pub fn convert_binary(
         }
     }
 
-    if print_result {
+    if stdout {
         py.import("builtins")?
             .getattr("print")?
             .call1((&output,))?;

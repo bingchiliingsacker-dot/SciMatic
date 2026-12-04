@@ -36,7 +36,7 @@ def _interpolate(sorted_data: List[Number], position: float) -> float:
     return float(lower_value + fraction * (upper_value - lower_value))
 
 
-def quartile(raw_data: List[Number], k: int, print_result: bool = False) -> float:
+def quartile(raw_data: List[Number], k: int, stdout: bool = False) -> float:
     if k not in (1, 2, 3):
         raise ConstantError
 
@@ -46,14 +46,14 @@ def quartile(raw_data: List[Number], k: int, print_result: bool = False) -> floa
     processed_data = sorted(raw_data)
     n = len(processed_data)
     position = k * (n + 1) / 4
-    if print_result:
+    if stdout:
         print(position)
         print(f'Q{k} = {k}({n} + 1) / 4')
 
     return _interpolate(processed_data, position)
 
 
-def decile(raw_data: List[Number], k: int, print_result: bool = False) -> float:
+def decile(raw_data: List[Number], k: int, stdout: bool = False) -> float:
     if k not in range(1, 10):
         raise ConstantError
 
@@ -63,14 +63,14 @@ def decile(raw_data: List[Number], k: int, print_result: bool = False) -> float:
     processed_data = sorted(raw_data)
     n = len(processed_data)
     position = k * (n + 1) / 10
-    if print_result:
+    if stdout:
         print(position)
         print(f'D{k} = {k}({n} + 1) / 10')
 
     return _interpolate(processed_data, position)
 
 
-def percentile(raw_data: List[Number], k: int, print_result: bool = False) -> float:
+def percentile(raw_data: List[Number], k: int, stdout: bool = False) -> float:
     if not (1 <= k <= 99):
         raise ConstantError
 
@@ -80,21 +80,21 @@ def percentile(raw_data: List[Number], k: int, print_result: bool = False) -> fl
     processed_data = sorted(raw_data)
     n = len(processed_data)
     position = k * (n + 1) / 100
-    if print_result:
+    if stdout:
         print(position)
         print(f'P{k} = {k}({n} + 1) / 100')
 
     return _interpolate(processed_data, position)
 
 
-def median(raw_data: List[Number], print_result: bool = False) -> float:
+def median(raw_data: List[Number], stdout: bool = False) -> float:
     if len(raw_data) == 0:
         raise DataError("Raw data is empty.")
 
     processed_data = sorted(raw_data)
     n = len(processed_data)
     position = (n + 1) / 2
-    if print_result:
+    if stdout:
         print(processed_data)
         print('Position:', position)
 
@@ -102,7 +102,7 @@ def median(raw_data: List[Number], print_result: bool = False) -> float:
 
 def mean(
 	raw_data: list[Number],
-	print_result: bool = False
+	stdout: bool = False
 ) -> float:
 	
 	if not raw_data:
@@ -110,14 +110,14 @@ def mean(
 	
 	output = sum(raw_data) / len(raw_data)
 	
-	if print_result:
-		print(output)
+	if stdout:
+		log._stdout(output)
 	return output
 
 def mode(
 	raw_data: list[Number],
 	k: int = 1,
-	print_result: bool = False
+	stdout: bool = False
 ) -> list[Number]:
 	
 	hashmap = {}
@@ -131,6 +131,6 @@ def mode(
 	
 	output = [value for value, _ in hashmap[:k]]
 	
-	if print_result:
-		print(output)
-	return output
+	if stdout:
+		log._stdout(output)
+	return output
