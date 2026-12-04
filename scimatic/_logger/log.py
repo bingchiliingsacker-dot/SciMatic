@@ -13,7 +13,9 @@ logger.addHandler(logging.NullHandler())
 class ScimaticError(Exception):
     pass
 
-def _stderr(err: str, reason: str, tip: str, link: str) -> None:
+def _stderr(
+    err: str, reason: str, tip: str, link: str
+) -> None:
     logger.error(err)
     logger.info(reason)
     logger.info(tip)
