@@ -1,12 +1,12 @@
 import math
-from typing import List, Union
 
 from .errors import ConstantError, DataError
+from .._logger import log
 
-Number = Union[int, float]
+type Number = int | float
 
 
-def _interpolate(sorted_data: List[Number], position: float) -> float:
+def _interpolate(sorted_data: list[Number], position: float, stderr: bool = False) -> float:
     """
     Interpolate (or pick) the value at the given 1-based position in sorted_data.
     Position may be non-integer; we interpolate between floor(position) and ceil(position).
@@ -14,7 +14,14 @@ def _interpolate(sorted_data: List[Number], position: float) -> float:
     """
     n = len(sorted_data)
     if n == 0:
-        raise DataError("Raw data is empty.")
+        if stderr:
+            log._stderr(
+                '💥 SciMatic failed [E0008].',
+                f'☝️ Reason: Given list is empty. {sorted_data}',
+                '💡 Tip: Give an array with data in it. Eg. [1, 2, 3, 4]',
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0008%5D.md'
+            )
+        raise DataError("Raw data is empty. If you cannot figure out what went wrong, set stderr=True.")
 
     # If position is at or below the first element, return first
     if position <= 1:
@@ -36,60 +43,102 @@ def _interpolate(sorted_data: List[Number], position: float) -> float:
     return float(lower_value + fraction * (upper_value - lower_value))
 
 
-def quartile(raw_data: List[Number], k: int, stdout: bool = False) -> float:
-    if k not in (1, 2, 3):
+def quartile(raw_data: list[Number], k: int, stdout: bool = False) -> float:
+    if isinstance(k, bool) or not isinstance(k, int) or not (1 <= k <= 3):
+        log._stderr(
+            '💥 SciMatic failed [E0005].',
+            f'☝️ Reason: Constant k holds an invalid value. {k}',
+            f'💡 Tip: Set its value to a valid value. {[i for i in range(1, 4)]}',
+            '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
+        )
         raise ConstantError
 
     if len(raw_data) == 0:
-        raise DataError("Raw data is empty.")
+        log._stderr(
+            '💥 SciMatic failed [E0008].',
+            f'☝️ Reason: Given list is empty. {raw_data}',
+            '💡 Tip: Give an array with data in it. Eg. [1, 2, 3, 4]',
+            '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0008%5D.md'
+        )
+        raise DataError("Raw data is empty. If you cannot figure out what went wrong, set stderr=True.")
 
     processed_data = sorted(raw_data)
     n = len(processed_data)
     position = k * (n + 1) / 4
     if stdout:
-        print(position)
-        print(f'Q{k} = {k}({n} + 1) / 4')
+        log._stdout(position)
+        log._stdout(f'Q{k} = {k}({n} + 1) / 4')
 
     return _interpolate(processed_data, position)
 
 
-def decile(raw_data: List[Number], k: int, stdout: bool = False) -> float:
-    if k not in range(1, 10):
+def decile(raw_data: list[Number], k: int, stdout: bool = False) -> float:
+    if isinstance(k, bool) or not isinstance(k, int) or not (1 <= k <= 9):
+        log._stderr(
+            '💥 SciMatic failed [E0005].',
+            f'☝️ Reason: Constant k holds an invalid value. {k}',
+            f'💡 Tip: Set its value to a valid value. {[i for i in range(1, 10)]}',
+            '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
+        )
         raise ConstantError
 
     if len(raw_data) == 0:
-        raise DataError("Raw data is empty.")
+        log._stderr(
+            '💥 SciMatic failed [E0008].',
+            f'☝️ Reason: Given list is empty. {raw_data}',
+            '💡 Tip: Give an array with data in it. Eg. [1, 2, 3, 4]',
+            '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0008%5D.md'
+        )
+        raise DataError("Raw data is empty. If you cannot figure out what went wrong, set stderr=True.")
 
     processed_data = sorted(raw_data)
     n = len(processed_data)
     position = k * (n + 1) / 10
     if stdout:
-        print(position)
-        print(f'D{k} = {k}({n} + 1) / 10')
+        log._stdout(position)
+        log._stdout(f'D{k} = {k}({n} + 1) / 10')
 
     return _interpolate(processed_data, position)
 
 
-def percentile(raw_data: List[Number], k: int, stdout: bool = False) -> float:
-    if not (1 <= k <= 99):
+def percentile(raw_data: list[Number], k: int, stdout: bool = False) -> float:
+    if isinstance(k, bool) or not isinstance(k, int) or not (1 <= k <= 9):
+        log._stderr(
+            '💥 SciMatic failed [E0005].',
+            f'☝️ Reason: Constant k holds an invalid value. {k}',
+            f'💡 Tip: Set its value to a valid value. {[i for i in range(1, 100)]}',
+            '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
+        )
         raise ConstantError
 
     if len(raw_data) == 0:
-        raise DataError("Raw data is empty.")
+        log._stderr(
+            '💥 SciMatic failed [E0008].',
+            f'☝️ Reason: Given list is empty. {raw_data}',
+            '💡 Tip: Give an array with data in it. Eg. [1, 2, 3, 4]',
+            '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0008%5D.md'
+        )
+        raise DataError("Raw data is empty. If you cannot figure out what went wrong, set stderr=True.")
 
     processed_data = sorted(raw_data)
     n = len(processed_data)
     position = k * (n + 1) / 100
     if stdout:
-        print(position)
-        print(f'P{k} = {k}({n} + 1) / 100')
+        log._stdout(position)
+        log._stdout(f'P{k} = {k}({n} + 1) / 100')
 
     return _interpolate(processed_data, position)
 
 
-def median(raw_data: List[Number], stdout: bool = False) -> float:
+def median(raw_data: list[Number], stdout: bool = False) -> float:
     if len(raw_data) == 0:
-        raise DataError("Raw data is empty.")
+        log._stderr(
+            '💥 SciMatic failed [E0008].',
+            f'☝️ Reason: Given list is empty. {raw_data}',
+            '💡 Tip: Give an array with data in it. Eg. [1, 2, 3, 4]',
+            '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0008%5D.md'
+        )
+        raise DataError("Raw data is empty. If you cannot figure out what went wrong, set stderr=True.")
 
     processed_data = sorted(raw_data)
     n = len(processed_data)
@@ -101,36 +150,94 @@ def median(raw_data: List[Number], stdout: bool = False) -> float:
     return _interpolate(processed_data, position)
 
 def mean(
-	raw_data: list[Number],
-	stdout: bool = False
+    raw_data: list[Number],
+    stdout: bool = False
 ) -> float:
-	
-	if not raw_data:
-		raise ValueError('Mean cannot accept empty lists.')
-	
-	output = sum(raw_data) / len(raw_data)
-	
-	if stdout:
-		log._stdout(output)
-	return output
+
+    if not raw_data:
+        log._stderr(
+            '💥 SciMatic failed [E0008].',
+            f'☝️ Reason: Given list is empty. {raw_data}',
+            '💡 Tip: Give an array with data in it. Eg. [1, 2, 3, 4]',
+            '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0008%5D.md'
+        )
+        raise DataError("Raw data is empty. If you cannot figure out what went wrong, set stderr=True.")
+
+    output = sum(raw_data) / len(raw_data)
+
+    if stdout:
+        log._stdout(output)
+    return output
 
 def mode(
-	raw_data: list[Number],
-	k: int = 1,
-	stdout: bool = False
+    raw_data: list[Number],
+    k: int = 1,
+    stdout: bool = False
 ) -> list[Number]:
-	
-	hashmap = {}
-	
-	for r in raw_data:
-		if r not in hashmap:
-			hashmap[r] = 0
-		hashmap[r] += 1
-	
-	hashmap = sorted(hashmap.items(), key=lambda x: x[1], reverse=True)
-	
-	output = [value for value, _ in hashmap[:k]]
-	
-	if stdout:
-		log._stdout(output)
-	return output
+
+    if not raw_data:
+        log._stderr(
+            '💥 SciMatic failed [E0008].',
+            f'☝️ Reason: Given list is empty. {raw_data}',
+            '💡 Tip: Give an array with data in it. Eg. [1, 2, 3, 4]',
+            '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0008%5D.md'
+        )
+        raise DataError("Raw data is empty. If you cannot figure out what went wrong, set stderr=True.")
+
+    hashmap = {}
+
+    for r in raw_data:
+        if r not in hashmap:
+            hashmap[r] = 0
+        hashmap[r] += 1
+
+    hashmap = sorted(hashmap.items(), key=lambda x: x[1], reverse=True)
+
+    output = [value for value, _ in hashmap[:k]]
+
+    if stdout:
+        log._stdout(output)
+    return output
+
+def standard_deviation(raw_data: list[Number], n: int, mode: str, stdout: bool = False, stderr: bool = False) -> float:
+    if not raw_data:
+        log._stderr(
+            '💥 SciMatic failed [E0008].',
+            f'☝️ Reason: Given list is empty. {raw_data}',
+            '💡 Tip: Give an array with data in it. Eg. [1, 2, 3, 4]',
+            '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0008%5D.md'
+        )
+        raise DataError("Raw data is empty. If you cannot figure out what went wrong, set stderr=True.")
+
+    if mode not in ['sample', 'population']:
+        if stderr:
+            log._stderr(
+                '💥 SciMatic failed [E0005].',
+                f'☝️ Reason: The mode parameter contains an invalid mode. {mode}',
+                f'💡 Tip: Make sure the mode is one of the following: {mode}.',
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
+            )
+
+        raise ValueError(
+            'The mode parameter contains an invalid mode. If you cannot figure out what went wrong, set stderr=True.'
+        )
+
+
+    sorted_data = sorted(raw_data)
+    s_mean = mean(sorted_data)
+
+    values = []
+
+    for sd in sorted_data:
+        values.append((sd - s_mean)**2)
+
+    sum_of_values = sum(values) # Ps. I ran out of naming ideas
+
+
+    s = math.sqrt(
+        sum_of_values / (len(sorted_data) - (1 if mode == 'sample' else 0))
+    )
+
+    if stdout:
+        log._stdout(s)
+    return s
