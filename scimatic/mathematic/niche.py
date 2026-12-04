@@ -1,3 +1,5 @@
+from .._logger import log
+
 def fibonacci(
 	value: int,
 ):
@@ -29,7 +31,7 @@ def collatz(
 			break
 	
 	if stdout:
-		print(sequence)
+		log._stdout(sequence)
 	return sequence
 
 def ackermann(
