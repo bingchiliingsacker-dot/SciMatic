@@ -342,21 +342,21 @@ csv1 = CSV('PunnettSquareABO.csv')
 csv2 = CSV('PunnettSquare.csv')
 
 csv1.serialize(
-	[
-		['', 'I^A', 'i'],
-		['I^B', '', ''],
-		['i', '', ''],
-	],
-	write_to_file=True
+    [
+        ['', 'I^A', 'i'],
+        ['I^B', '', ''],
+        ['i', '', ''],
+    ],
+    write_to_file=True
 )
 
 csv2.serialize(
-	[
-		['', 'A', 'a'],
-		['A', '', ''],
-		['a', '', ''],
-	],
-	write_to_file=True
+    [
+        ['', 'A', 'a'],
+        ['A', '', ''],
+        ['a', '', ''],
+    ],
+    write_to_file=True
 )
 
 punnettblood = PunnettSquare('PunnettSquareABO.csv')
@@ -368,34 +368,34 @@ punnettblood.cross()
 
 # Count each genotype
 punnett.genotype_ratio(
-	stdout=True
+    stdout=True
 )
 punnettblood.genotype_ratio(
-	stdout=True
+    stdout=True
 )
 
 # Count each phenotype
 # ABO type table is a special case
 punnettblood.phenotype_ratio(
-	dominant=None,
-	recessive=None,
-	bloodtype=True,
-	stdout=True
+    dominant=None,
+    recessive=None,
+    blood_type=True,
+    stdout=True
 )
 punnett.phenotype_ratio(
-	dominant={'A': 'Tall'},
-	recessive={'a': 'Short'},
-	stdout=True
+    dominant={'A': 'Tall'},
+    recessive={'a': 'Short'},
+    stdout=True
 )
 
 # Calculate the probability of a specific genotype
 punnettblood.probability(
-	'I^Ai',
-	stdout=True
+    'I^Ai',
+    stdout=True
 )
 punnett.probability(
-	'Aa',
-	stdout=True
+    'Aa',
+    stdout=True
 )
 """
 Output:

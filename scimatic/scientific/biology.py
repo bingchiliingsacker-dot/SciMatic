@@ -27,23 +27,28 @@ PATH.mkdir(parents=True, exist_ok=True)
 class PunnettSquare:
     """Represent and analyze a Punnett square stored in a CSV file."""
 
-    def __init__(self, file: str, stderr: bool = False):
+    def __init__(
+        self,
+        file: str,
+        stderr: bool = False
+    ):
         if Path(file).suffix.lower() != '.csv':
             if stderr:
                 log._stderr(
-
+                    '💥 SciMatic failed [Scm-E0009].',
+                    '☝️ Reason: File suffix is not a .csv file format.',
+                    '💡 Tip: Use a .csv file format with the template: [["", "a", "A"], ["b", "", ""], ["B", "", ""]] '
+                    'where each list inside the matrix is a row and each outer comma is a newline.',
+                    '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0009%5D.md'
                 )
-            print('💥 SciMatic failed.')
-            print('')
-            print('☝ Reason: File suffix is not .csv.')
-            print('💡 Tip: Use a .csv file.')
-            raise ValueError('PunnettSquare requires a .csv file')
+            raise ValueError('PunnettSquare class requires a .csv file. If you cannot figure out what went wrong, set stderr=True.')
 
         self.csv = CSV(file)
 
     def cross(
-            self
+        self
     ):
+        # TODO: Implement CSV validation before crossing.
         raw = self.csv.read()
         processed = self.csv.deserialize(raw)
 
@@ -79,8 +84,8 @@ class PunnettSquare:
                 )
 
     def genotype_ratio(
-            self,
-            stdout: bool = False
+        self,
+        stdout: bool = False
     ) -> dict:
 
         raw = self.csv.read()
@@ -94,22 +99,30 @@ class PunnettSquare:
                 hashmap[genotype] = hashmap.get(genotype, 0) + 1
 
         if stdout:
-            print(hashmap)
+            log._stdout(hashmap)
         return hashmap
 
     def phenotype_ratio(
-            self,
-            dominant: dict | None,
-            recessive: dict | None,
-            bloodtype: bool = False,
-            stdout: bool = False
+        self,
+        dominant: dict | None = None,
+        recessive: dict | None = None,
+        blood_type: bool = False,
+        stdout: bool = False,
+        stderr: bool = False
     ) -> dict:
-        if (dominant is None or recessive is None) and not bloodtype:
-            print('💥 SciMatic failed.')
-            print('')
-            print('☝️ Reason: Dictionary `dominant` and `recessive` are required dictionaries.')
-            print('💡 Tip: Either give them items corresponding to the table. Or if you are working with the ABO type case, set bloodtype to True.')
-            raise ValueError('PhenotypeRatio requires a dominant and recessive dictionary.')
+        if (dominant is None or recessive is None) and not blood_type:
+            if stderr:
+                log._stderr(
+                    '💥 SciMatic failed [Scm-E0010]',
+                    '☝️ Reason: Dictionary `dominant` and `recessive` are required dictionaries.',
+                    '💡 Tip: Either give them items corresponding to the table. Or if you are working with the ABO type case, '
+                    'set blood_type to True.',
+                    '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0010%5D.md'
+                )
+            raise ValueError(
+                'PhenotypeRatio requires a dominant and recessive dictionary. '
+                'If you cannot figure out what went wrong, set stderr=True.'
+            )
         raw = self.csv.read()
         processed = self.csv.deserialize(raw)
 
@@ -119,7 +132,7 @@ class PunnettSquare:
             for i in range(1, len(processed[j])):
                 gene = processed[j][i]
 
-                if bloodtype:
+                if blood_type:
                     if gene in {'I^Ai', 'I^AI^A'}:
                         trait = 'A'
                     elif gene in {'I^Bi', 'I^BI^B'}:
@@ -129,45 +142,55 @@ class PunnettSquare:
                     elif gene == 'ii':
                         trait = 'O'
                     else:
-                        print('💥 SciMatic failed.')
-                        print('')
-                        print('☝️ Reason: Invalid BloodType.')
-                        print(
-                            '💡 Tip: New to Punnett squares or need a refresher? Watch this video before using PunnettSquare:')
-                        print('https://www.youtube.com/watch?v=WFjlPemOmFY')
-                        raise ValueError(f'Invalid bloodtype genotype: {gene}')
+                        if stderr:
+                            log._stderr(
+                                '💥 SciMatic failed [Scm-E0011].',
+                                '☝️ Reason: Invalid BloodType.',
+                                '💡 Tip: New to Punnett squares or need a refresher? Watch this video before using PunnettSquare: '
+                                'https://www.youtube.com/watch?v=WFjlPemOmFY',
+                                '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0011%5D.md',
+                                is_keter=True
+                            )
+
+                        raise ValueError(f'Invalid blood_type genotype: {gene}. If you cannot figure out what went wrong, set stderr=True.')
 
                 else:
                     if gene[0].isupper():
                         try:
                             trait = dominant[gene[0]]
                         except KeyError as exc:
-                            print('💥 SciMatic failed.')
-                            print('')
-                            print('☝️ Reason: Dictionary `dominant` does not have a full list of all possible genes.')
-                            print('💡 Tip: Try giving every Uppercased allele(Called dominant alleles in biology) a specific trait.')
-                            raise KeyError(f'Key {gene[0]} is not found: {dominant}') from exc
+                            if stderr:
+                                log._stderr(
+                                    '💥 SciMatic failed [Scm-E0010].',
+                                    '☝️ Reason: Dictionary `dominant` does not have a full list of all possible genes.',
+                                    '💡 Tip: Try giving every uppercased allele (Called dominant alleles in biology) a specific trait.',
+                                    '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0010%5D.md'
+                                )
+
+                            raise KeyError(f'Key {gene[0]} is not found: {dominant}. If you cannot figure out what went wrong, set stderr=True.') from exc
                     else:
                         try:
                             trait = recessive[gene[0]]
                         except KeyError as exc:
-                            print('💥 SciMatic failed.')
-                            print('')
-                            print('☝️ Reason: Dictionary `recessive` does not have a full list of all possible genes.')
-                            print(
-                                '💡 Tip: Try giving every Lowercased allele(Called recessive alleles in biology) a specific trait.')
+                            if stderr:
+                                log._stderr(
+                                    '💥 SciMatic failed [Scm-E0010].',
+                                    '☝️ Reason: Dictionary `recessive` does not have a full list of all possible genes.',
+                                    '💡 Tip: Try giving every lowercased allele (Called recessive alleles in biology) a specific trait.',
+                                    '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0010%5D.md'
+                                )
                             raise KeyError(f'Key {gene[0]} is not found: {recessive}') from exc
 
                 hashmap[trait] = hashmap.get(trait, 0) + 1
 
         if stdout:
-            print(hashmap)
+            log._stdout(hashmap)
         return hashmap
 
     def probability(
-            self,
-            genotype: str,
-            stdout: bool = False
+        self,
+        genotype: str,
+        stdout: bool = False
     ) -> float:
         raw = self.csv.read()
         processed = self.csv.deserialize(raw)
@@ -188,7 +211,7 @@ class PunnettSquare:
         )
 
         if stdout:
-            print(f'Probability of {genotype}: {probability:.0%}')
+            log._stdout(f'Probability of {genotype}: {probability:.0%}')
 
         return probability
 
@@ -201,10 +224,11 @@ class DNA:
         self.strand = strand.upper()
 
     def complement(
-            self,
-            max_iterations: int = 1_000_000,
-            reverse_comp: bool = False,
-            stdout: bool = False
+        self,
+        max_iterations: int = 1_000_000,
+        reverse_comp: bool = False,
+        stdout: bool = False,
+        stderr: bool = False
     ) -> set:
         """Generate possible complementary DNA sequences."""
         base = {
@@ -235,16 +259,18 @@ class DNA:
             elif s in base:
                 choices.append({base[s]})
             else:
-                valid = ', '.join((*base.keys(), *ambiguity.keys()))
-                print('💥 SciMatic failed.')
-                print('')
-                print('☝️ Reason: Letter is not a valid DNA nucleotide.')
-                print(
-                    f'💡 Tip: You must follow the IUPAC nucleotide code: {valid}'
-                )
+                if stderr:
+                    valid = ', '.join((*base.keys(), *ambiguity.keys()))
+                    log._stderr(
+                        '💥 SciMatic failed [Scm-E0012].',
+                        '☝️ Reason: The DNA strand contains invalid nucleotides.',
+                        f'💡 Tip: You must follow the IUPAC nucleotide code: {valid}',
+                        '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0012%5D.md'
+                    )
+
                 raise ValueError(
                     'Invalid IUPAC nucleotide code. '
-                    'Refer to the text above for more information.'
+                    'If you cannot figure out what went wrong, set stderr=True.'
                 )
 
         possibilities = 1
@@ -253,18 +279,16 @@ class DNA:
             possibilities *= len(choice)
 
         if possibilities > max_iterations:
-            print('💥 SciMatic failed.')
-            print('')
-            print(
-                f'☝️ Reason: DNA strand would produce '
-                f'{possibilities:,} possible sequences.'
-            )
-            print(
-                '💡 Tip: Use a shorter strand or reduce the number '
-                'of ambiguous bases.'
-            )
-            print('📋 Compilers note: Fuh naw I am not running that shit.')
-            raise ValueError('Too many possible DNA sequences.')
+            if stderr:
+                log._stderr(
+                    '💥 SciMatic failed [Scm-E0013].',
+                f'☝️ Reason: DNA strand would produce {possibilities:,} possible sequences. So it is stopped early.',
+                    '💡 Tip: Either you set max_iterations parameter to a higher value (not recommended for low-end devices), '
+                'or you set the DNA strand in a way that the program only has to calculate a few times (recommended).',
+                    '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0013%5D.md'
+                )
+
+            raise ValueError('Too many possible DNA sequences. If you cannot figure out what went wrong, set stderr=True.')
 
         output = {
             ''.join(combo)
@@ -295,10 +319,11 @@ class DNA:
             template: bool = False,
             max_iterations: int = 1_000_000,
             reverse_comp: bool = False,
-            stdout: bool = False
+            stdout: bool = False,
+            stderr: bool = False
     ) -> set:
         """Transcribe DNA into mRNA."""
-        template_ = {
+        template_nucleotide = {
             'A': 'U',
             'T': 'A',
             'C': 'G',
@@ -339,37 +364,35 @@ class DNA:
         for s in self.strand:
             if template:
                 try:
-                    choices.append({template_[s]})
+                    choices.append({template_nucleotide[s]})
                 except KeyError as exc:
-                    print('💥 SciMatic failed.')
-                    print('')
-                    print(
-                        '☝️ Reason: Letter is not a valid DNA nucleotide.'
-                    )
-                    print(
-                        f'💡 Tip: You must follow the IUPAC nucleotide code: '
-                        f'{template_}'
-                    )
+                    if stderr:
+                        log._stderr(
+                            '💥 SciMatic failed [Scm-E0012].',
+                            '☝️ Reason: The DNA strand contains invalid nucleotides.',
+                            f'💡 Tip: You must follow the IUPAC nucleotide code: {template_nucleotide}',
+                            '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0012%5D.md'
+                        )
+
                     raise ValueError(
-                        'Invalid template sequence. '
-                        'Refer to the text above for more information.'
+                        'Invalid IUPAC nucleotide code. '
+                        'If you cannot figure out what went wrong, set stderr=True.'
                     ) from exc
             else:
                 try:
                     choices.append({coding[s]})
                 except KeyError as exc:
-                    print('💥 SciMatic failed.')
-                    print('')
-                    print(
-                        '☝️ Reason: Letter is not a valid DNA nucleotide.'
-                    )
-                    print(
-                        f'💡 Tip: You must follow the IUPAC nucleotide code: '
-                        f'{coding}'
-                    )
+                    if stderr:
+                        log._stderr(
+                            '💥 SciMatic failed [Scm-E0012].',
+                            '☝️ Reason: The DNA strand contains invalid nucleotides.',
+                            f'💡 Tip: You must follow the IUPAC nucleotide code: {coding}',
+                            '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0012%5D.md'
+                        )
+
                     raise ValueError(
-                        'Invalid template sequence. '
-                        'Refer to the text above for more information.'
+                        'Invalid IUPAC nucleotide code. '
+                        'If you cannot figure out what went wrong, set stderr=True.'
                     ) from exc
 
         possibilities = 1
@@ -378,18 +401,16 @@ class DNA:
             possibilities *= len(choice)
 
         if possibilities > max_iterations:
-            print('💥 SciMatic failed.')
-            print('')
-            print(
-                f'☝️ Reason: DNA strand would produce '
-                f'{possibilities:,} possible sequences.'
-            )
-            print(
-                '💡 Tip: Use a shorter strand or reduce the number '
-                'of ambiguous bases.'
-            )
-            print('📋 Compilers note: Fuh naw I am not running that shit.')
-            raise ValueError('Too many possible DNA sequences.')
+            if stderr:
+                log._stderr(
+                    '💥 SciMatic failed [Scm-E0013].',
+                    f'☝️ Reason: DNA strand would produce {possibilities:,} possible sequences. So it is stopped early.',
+                    '💡 Tip: Either you set max_iterations parameter to a higher value (not recommended for low-end devices), '
+                    'or you set the DNA strand in a way that the program only has to calculate a few times (recommended).',
+                    '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0013%5D.md'
+                )
+
+            raise ValueError('Too many possible DNA sequences. If you cannot figure out what went wrong, set stderr=True.')
 
         output = {
             ''.join(combo)
@@ -492,6 +513,6 @@ class DNA:
             proteins.add(output)
 
         if stdout:
-            print(proteins)
+            log._stdout(proteins)
 
         return proteins
