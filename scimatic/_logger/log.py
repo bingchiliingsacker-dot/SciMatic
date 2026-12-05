@@ -14,7 +14,10 @@ class ScimaticError(Exception):
     pass
 
 def _stderr(
-    err: str, reason: str, tip: str, link: str
+    err: str,
+    reason: str,
+    tip: str,
+    link: str
 ) -> None:
     logger.error(err)
     logger.info(reason)
@@ -23,5 +26,7 @@ def _stderr(
 
     raise ScimaticError(err)
 
-def _stdout(info: Any) -> None:
+def _stdout(
+    info: Any
+) -> None:
     logger.info(info)

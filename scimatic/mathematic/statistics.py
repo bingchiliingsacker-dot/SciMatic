@@ -48,10 +48,10 @@ def quartile(raw_data: list[Number], k: int, stdout: bool = False) -> float:
         log._stderr(
             '💥 SciMatic failed [E0005].',
             f'☝️ Reason: Constant k holds an invalid value. {k}',
-            f'💡 Tip: Set its value to a valid value. {[i for i in range(1, 4)]}',
+            '💡 Tip: Set its value to a valid value. 1, 2, 3',
             '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
         )
-        raise ConstantError
+        raise ConstantError('Invalid constant. If you cannot figure out what went wrong, set stderr=True.')
 
     if len(raw_data) == 0:
         log._stderr(
@@ -77,10 +77,10 @@ def decile(raw_data: list[Number], k: int, stdout: bool = False) -> float:
         log._stderr(
             '💥 SciMatic failed [E0005].',
             f'☝️ Reason: Constant k holds an invalid value. {k}',
-            f'💡 Tip: Set its value to a valid value. {[i for i in range(1, 10)]}',
+            '💡 Tip: Set its value to a valid value. 1 \u2264 k \u2264 9',
             '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
         )
-        raise ConstantError
+        raise ConstantError('Invalid constant. If you cannot figure out what went wrong, set stderr=True.')
 
     if len(raw_data) == 0:
         log._stderr(
@@ -106,10 +106,10 @@ def percentile(raw_data: list[Number], k: int, stdout: bool = False) -> float:
         log._stderr(
             '💥 SciMatic failed [E0005].',
             f'☝️ Reason: Constant k holds an invalid value. {k}',
-            f'💡 Tip: Set its value to a valid value. {[i for i in range(1, 100)]}',
+            f'💡 Tip: Set its value to a valid value. 1 \u2264 k \u2264 99',
             '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
         )
-        raise ConstantError
+        raise ConstantError('Invalid constant. If you cannot figure out what went wrong, set stderr=True.')
 
     if len(raw_data) == 0:
         log._stderr(
@@ -144,8 +144,8 @@ def median(raw_data: list[Number], stdout: bool = False) -> float:
     n = len(processed_data)
     position = (n + 1) / 2
     if stdout:
-        print(processed_data)
-        print('Position:', position)
+        log._stdout(processed_data)
+        log._stdout(f'Position: {position}')
 
     return _interpolate(processed_data, position)
 

@@ -1,7 +1,7 @@
 from .._logger import log
 
 def fibonacci(
-	value: int,
+	value: int
 ):
 	a, b = 0, 1
 
