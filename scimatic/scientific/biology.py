@@ -4,6 +4,7 @@ from itertools import product
 from pathlib import Path
 import sys
 from ..utils.csv import CSV
+from .._logger import log
 
 
 def _default_path() -> Path:
@@ -26,8 +27,12 @@ PATH.mkdir(parents=True, exist_ok=True)
 class PunnettSquare:
     """Represent and analyze a Punnett square stored in a CSV file."""
 
-    def __init__(self, file: str):
+    def __init__(self, file: str, stderr: bool = False):
         if Path(file).suffix.lower() != '.csv':
+            if stderr:
+                log._stderr(
+
+                )
             print('💥 SciMatic failed.')
             print('')
             print('☝ Reason: File suffix is not .csv.')

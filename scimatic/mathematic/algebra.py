@@ -36,15 +36,15 @@ def quadratic_formula(
     c: int | float,
     stdout: bool = False,
     stderr: bool = False
-) -> tuple[float, float] | tuple[float, float, float, float]:
+) -> tuple[float, float]:
 
     if a == 0:
         if stderr:
             log._stderr(
-                '💥 SciMatic failed [E0002].',
+                '💥 SciMatic failed [Scm-E0002].',
                 '☝️ Reason: Quadratic equations require a nonzero value for a. Otherwise, the equation is no longer quadratic.',
                 '💡 Tip: Make sure parameter a is not equal to 0.',
-                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0002%5D.md'
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0002%5D.md'
             )
         raise ZeroDivisionError(
             'Attempted to divide by zero. If you cannot figure out what went wrong, set stderr=True.'
@@ -55,10 +55,10 @@ def quadratic_formula(
     if discriminant < 0:
         if stderr:
             log._stderr(
-                '💥 SciMatic failed [E0001].',
+                '💥 SciMatic failed [Scm-E0001].',
                 f'☝️ Reason: The discriminant is negative ({discriminant}), meaning the equation has no real-number solutions.',
                 '💡 Tip: Consider changing the values of a, b, and c so that the discriminant is greater than or equal to 0.',
-                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0001%5D.md'
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0001%5D.md'
             )
 
         raise NegativeDiscriminantError(
@@ -88,10 +88,10 @@ def quadratic_inequality(
     if symbol not in symbol_list:
         if stderr:
             log._stderr(
-                '💥 SciMatic failed [E0005].',
+                '💥 SciMatic failed [Scm-E0005].',
                 '☝️ Reason: The symbol parameter contains an invalid comparison operator.',
                 f'💡 Tip: Make sure the symbol is one of the following: {symbol_list}.',
-                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0005%5D.md'
             )
 
         raise ComparisonError(
@@ -99,10 +99,13 @@ def quadratic_inequality(
         )
 
     if a == 0:
-        print('💥 SciMatic failed [E0002].')
-        print('☝️ Reason: Quadratic equations require a nonzero value for a. Otherwise, the equation is no longer quadratic.')
-        print('💡 Tip: Make sure parameter a is not equal to 0.')
-        print('🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0002%5D.md')
+        if stderr:
+            log._stderr(
+                '💥 SciMatic failed [Scm-E0002].',
+                '☝️ Reason: Quadratic equations require a nonzero value for a. Otherwise, the equation is no longer quadratic.',
+                '💡 Tip: Make sure parameter a is not equal to 0.',
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0002%5D.md'
+            )
 
         raise ZeroDivisionError(
             'Attempted to divide by zero. If you cannot figure out what went wrong, set stderr=True.'
@@ -204,7 +207,7 @@ def pythagorean_theorem(
     a: int | float,
     b: int | float,
     c: int | float | None = None,
-    stdout: bool = True
+    stdout: bool = False
 ) -> tuple[bool, float] | float:
 
     c_squared = a**2 + b**2

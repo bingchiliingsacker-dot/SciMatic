@@ -41,10 +41,10 @@ def volume_circular(
     if shape not in shapes:
         if stderr:
             log._stderr(
-                '💥 SciMatic failed [E0005].',
+                '💥 SciMatic failed [Scm-E0005].',
                 '☝️ Reason: The shape parameter contains an invalid shape.',
                 f'💡Tip: Shapes must be {','.join(shapes)}.',
-                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0005%5D.md'
             )
         raise ValueError(f"Shapes must be {','.join(shapes)}. If you cannot figure out what went wrong, set stderr=True.")
 
@@ -53,10 +53,10 @@ def volume_circular(
             if len(args) != 2:
                 if stderr:
                     log._stderr(
-                        '💥 SciMatic failed [E0006].',
+                        '💥 SciMatic failed [Scm-E0006].',
                         '☝️ Reason: Cylinder needs exactly 2 arguments but got {len(args)}.',
                         '💡Tip: After the shapes argument and before the debug switches, give 2 values that are real numbers.',
-                        '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0006%5D.md'
+                        '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0006%5D.md'
                     )
                 raise ValueError(f'Cylinder needs 2 arguments, {len(args)} were given. If you cannot figure out what went wrong, set stderr=True.')
 
@@ -64,36 +64,39 @@ def volume_circular(
 
         elif shape == shapes[1]:
             if len(args) != 2:
-                log._stderr(
-                    '💥 SciMatic failed [E0006].',
-                    '☝️ Reason: Cone needs exactly 2 arguments but got {len(args)}.',
-                    '💡Tip: After the shapes argument and before the debug switches, give 2 values that are real numbers.',
-                    '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0006%5D.md'
-                )
+                if stderr:
+                    log._stderr(
+                        '💥 SciMatic failed [Scm-E0006].',
+                        '☝️ Reason: Cone needs exactly 2 arguments but got {len(args)}.',
+                        '💡Tip: After the shapes argument and before the debug switches, give 2 values that are real numbers.',
+                        '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0006%5D.md'
+                    )
                 raise ValueError(f'Cone needs 2 arguments, {len(args)} were given. If you cannot figure out what went wrong, set stderr=True.')
 
             output = Decimal('1') / Decimal('3') * pi() * args[0]**2 * args[1]
 
         elif shape == shapes[2]:
             if len(args) != 1:
-                log._stderr(
-                    '💥 SciMatic failed [E0006].',
-                    '☝️ Reason: Sphere needs exactly 1 argument but got {len(args)}.',
-                    '💡Tip: After the shapes argument and before the debug switches, give 1 value that is a real number.',
-                    '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0006%5D.md'
-                )
+                if stderr:
+                    log._stderr(
+                        '💥 SciMatic failed [Scm-E0006].',
+                        '☝️ Reason: Sphere needs exactly 1 argument but got {len(args)}.',
+                        '💡Tip: After the shapes argument and before the debug switches, give 1 value that is a real number.',
+                        '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0006%5D.md'
+                    )
                 raise ValueError(f'Sphere needs 1 argument, {len(args)} were given. If you cannot figure out what went wrong, set stderr=True.')
 
             output = Decimal('4') / Decimal('3') * pi() * args[0]**3
 
         else:
             if len(args) != 1:
-                log._stderr(
-                    '💥 SciMatic failed [E0006].',
-                    '☝️ Reason: Hemisphere needs exactly 1 argument but got {len(args)}.',
-                    '💡Tip: After the shapes argument and before the debug switches, give 1 value that is a real number.',
-                    '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0006%5D.md'
-                )
+                if stderr:
+                    log._stderr(
+                        '💥 SciMatic failed [Scm-E0006].',
+                        '☝️ Reason: Hemisphere needs exactly 1 argument but got {len(args)}.',
+                        '💡Tip: After the shapes argument and before the debug switches, give 1 value that is a real number.',
+                        '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0006%5D.md'
+                    )
                 raise ValueError(f'Hemisphere needs 1 argument, {len(args)} were given. If you cannot figure out what went wrong, set stderr=True.')
 
             output = Decimal('2') / Decimal('3') * pi() * args[0]**3
@@ -252,32 +255,34 @@ def sin_law(
     if case not in cases:
         if stderr:
             log._stderr(
-                '💥 SciMatic failed [E0005].',
+                '💥 SciMatic failed [Scm-E0005].',
                 '☝️ Reason: The case parameter contains an unknown case.',
                 f'💡 Tip: The cases parameter must have these cases: {cases}.',
-                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0005%5D.md'
             )
         raise CaseError(f'Parameter \'case\' must be: {cases}. If you cannot figure out what went wrong, set stderr=True.')
 
     known_items = [a, b, c]
 
     if any(var <= 0 for var in known_items):
-        log._stderr(
-            '💥 SciMatic failed [E0003].',
-            f'☝️ Reason: A known value is imaginary: {known_items}.',
-            f'💡 Tip: The known value must be real; \u211d represents the set of real numbers.',
-            '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0003%5D.md'
-        )
+        if stderr:
+            log._stderr(
+                '💥 SciMatic failed [Scm-E0003].',
+                f'☝️ Reason: A known value is imaginary: {known_items}.',
+                f'💡 Tip: The known value must be real; \u211d represents the set of real numbers.',
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0003%5D.md'
+            )
         raise ValueError('Triangle values must be \u211deal. If you cannot figure out what went wrong, set stderr=True.')
 
     for i, var in enumerate(known_items):
         if not isinstance(var, (int, float)):
-            log._stderr(
-                '💥 SciMatic failed [E0005].',
-                f'☝️ Reason: A variable is neither an integer nor float: Parameter {i + 1} = {var}.',
-                f'💡 Tip: Change the value to a real number.',
-                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
-            )
+            if stderr:
+                log._stderr(
+                    '💥 SciMatic failed [Scm-E0005].',
+                    f'☝️ Reason: A variable is neither an integer nor float: Parameter {i + 1} = {var}.',
+                    f'💡 Tip: Change the value to a real number.',
+                    '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0005%5D.md'
+                )
             raise ValueError('Invalid variables. If you cannot figure out what went wrong, set stderr=True.')
 
     if case == cases[1]:
@@ -320,10 +325,10 @@ def sin_law(
         except ValueError:
             if stderr:
                 log._stderr(
-                    '💥 SciMatic failed [E0007].',
+                    '💥 SciMatic failed [Scm-E0007].',
                     f'☝️ Reason: Arcsine must satisfy the condition that -1 \u2264 x \u2264 1. The given was {(b * math.sin(math.radians(A))) / a}.',
                     '💡 Tip: Adjust certain values to where (b \u00d7 math.sin(math.radians(A))) \u00f7 a meets the condition -1 \u2264 x \u2264 1.',
-                    '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0007%5D.md'
+                    '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0007%5D.md'
                 )
 
             raise TrigonometryError(
@@ -373,7 +378,7 @@ def sin_law(
         outputs.extend(output2)
 
         if stdout:
-            print(outputs)
+            log._stdout(outputs)
         return outputs
 
 
@@ -391,10 +396,10 @@ def cos_law(
     if case not in cases:
         if stderr:
             log._stderr(
-                '💥 SciMatic failed [E0005].',
+                '💥 SciMatic failed [Scm-E0005].',
                 '☝️ Reason: The case parameter contains an unknown case.',
                 f'💡 Tip: The cases parameter must have these cases: {cases}.',
-                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0005%5D.md'
             )
         raise CaseError(f'Parameter \'case\' must be: {cases}. If you cannot figure out what went wrong, set stderr=True.')
 
@@ -403,31 +408,32 @@ def cos_law(
     if any(var <= 0 for var in known_items):
         if stderr:
             log._stderr(
-                '💥 SciMatic failed [E0003].',
+                '💥 SciMatic failed [Scm-E0003].',
                 f'☝️ Reason: A known value is imaginary: {known_items}.',
                 f'💡 Tip: The known value must be real; \u211d represents the set of real numbers.',
-                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0003%5D.md'
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0003%5D.md'
             )
         raise ValueError('Triangle values must be \u211deal. If you cannot figure out what went wrong, set stderr=True.')
 
     for i, var in enumerate(known_items):
         if not isinstance(var, (int, float)):
-            log._stderr(
-                '💥 SciMatic failed [E0005].',
-                f'☝️ Reason: A variable is neither an integer nor float: Parameter {i + 1} = {var}.',
-                f'💡 Tip: Change the value to a real number.',
-                '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0005%5D.md'
-            )
+            if stderr:
+                log._stderr(
+                    '💥 SciMatic failed [Scm-E0005].',
+                    f'☝️ Reason: A variable is neither an integer nor float: Parameter {i + 1} = {var}.',
+                    f'💡 Tip: Change the value to a real number.',
+                    '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0005%5D.md'
+                )
             raise ValueError('Invalid variables. If you cannot figure out what went wrong, set stderr=True.')
 
     if case == cases[0]:
         if a + b <= c or a + c <= b or b + c <= a:
             if stderr:
                 log._stderr(
-                    '💥 SciMatic failed [E0007].',
+                    '💥 SciMatic failed [Scm-E0007].',
                     f'☝️ Reason: The given side lengths cannot form a valid triangle: {a}, {b}, {c}.',
                     '💡 Tip: The sum of any two side lengths must be greater than the remaining side.',
-                    '🔗 Link: https://github.com/bingchiliingsacker-dot/SciMatic_Errors/blob/main/errors/%5BE0007%5D.md'
+                    '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0007%5D.md'
                 )
 
             raise TrigonometryError(
