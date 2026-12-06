@@ -1,36 +1,48 @@
 from math import sqrt, cos
 
+from .._logger import log
+
 def impulse(
     force: int | float,
     initial_time: int | float,
     final_time: int | float,
     stdout: bool = False,
-    return_deltat: bool = False
+    stderr: bool = False
 ) -> tuple[int | float, int | float] | int | float:
     if initial_time >= final_time:
-        raise ValueError
+        if stderr:
+            log._stderr(
+                '💥 SciMatic failed [Scm-E0015].',
+                f'☝️ Reason: Initial time is greater than final time {initial_time} > {final_time}.',
+                '💡 Tip: Set the initial time to where it is less than the final time.',
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0015%5D.md'
+            )
+        raise ValueError('Initial time is greater than final time. If you cannot find what went wrong, set stderr=True.')
 
     delta_t = final_time - initial_time
 
     J = force * delta_t
 
-    delta = '\u0394'
-
     if stdout:
-        if not return_deltat:
-            print(f'Impulse: {J}N•s')
-        else:
-            print(f'Impulse: {J}N•s, {delta}t: {delta_t}s')
+        log._stdout(f'Impulse: {J}N•s')
 
-    if return_deltat:
-        return J, delta_t
-    else:
-        return J
+    return J
 
 
 class Mechanics:
-    def __init__(self, mass: float):
+    def __init__(self, mass: float, stderr: bool = False):
         self.mass = mass
+
+        if self.mass <= 0:
+            if stderr:
+                log._stderr(
+                    '💥 SciMatic failed [Scm-E0005].',
+                    '☝️ Reason: Variable mass is not a real number.',
+                    '💡 Tip: Change the mass to where it is a real number.',
+                    '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0014%5D.md'
+                )
+
+            raise ValueError('Mass variable is not a real number. If you cannot find out what went wrong, set stderr=True.')
 
     def momentum(
         self,
@@ -40,7 +52,7 @@ class Mechanics:
         p = self.mass * velocity
 
         if stdout:
-            print(f'Momentum: {p}kg•m/s')
+            log._stdout(f'Momentum: {p}kg•m/s')
         return p
 
     def kinetic_energy(
@@ -51,8 +63,9 @@ class Mechanics:
         output = 1 / 2 * self.mass * velocity**2
 
         if stdout:
-            print(f'Kinetic Energy: {output}J')
+            log._stdout(f'Kinetic Energy: {output}J')
         return output
+
     def potential_energy(
             self,
             h: int | float,
@@ -62,7 +75,7 @@ class Mechanics:
         output = self.mass * gravity * h
 
         if stdout:
-            print(f'Potential Energy: {output}J')
+            log._stdout(f'Potential Energy: {output}J')
         return output
 
     def force(
@@ -73,7 +86,7 @@ class Mechanics:
         output = self.mass * acceleration
 
         if stdout:
-            print(f'Force: {output}N')
+            log._stdout(f'Force: {output}N')
         return output
 
     def mass_energy(
@@ -84,7 +97,7 @@ class Mechanics:
         output = self.mass * 299_792_458**2
 
         if stdout:
-            print(f'Energy: {output}J')
+            log._stdout(f'Energy: {output}J')
         return output
 
     def KE_velocity(
@@ -95,7 +108,7 @@ class Mechanics:
 
         output = sqrt(2 * KE / self.mass)
         if stdout:
-            print(f'Velocity: {output}m/s')
+            log._stdout(f'Velocity: {output}m/s')
         return output
 
     def weight(
@@ -107,7 +120,7 @@ class Mechanics:
         output = self.mass * gravity
 
         if stdout:
-            print(f'Weight: {output}N')
+            log._stdout(f'Weight: {output}N')
         return output
 
     def grav_force(
@@ -121,7 +134,7 @@ class Mechanics:
 
         output = G * (self.mass * obj_mass) / r**2
         if stdout:
-            print(f'Gravitational Force: {output}N')
+            log._stdout(f'Gravitational Force: {output}N')
         return output
 
 def work(
@@ -136,5 +149,5 @@ def work(
         W = force * displacement * cos(angle)
 
     if stdout:
-        print(f'Work: {W}J')
+        log._stdout(f'Work: {W}J')
     return W
