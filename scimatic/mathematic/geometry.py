@@ -4,11 +4,35 @@ from ..utils.convenient_utils import pi
 from decimal import Decimal
 from .._logger import log
 
+def _validate_nonnegative(
+    *args,
+    stderr: bool = False
+) -> None:
+
+    for n in args:
+        if n < 0:
+            if stderr:
+                log._stderr(
+                    '💥 SciMatic failed [Scm-E0014].',
+                    f'☝️ Reason: Negative dimension detected: {n}.',
+                    '💡 Tip: Geometric dimensions must be nonnegative.',
+                    '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0014%5D.md'
+                )
+
+            raise ValueError(
+                'Given dimension is negative. '
+                'If you cannot find out what went wrong, '
+                'set stderr=True.'
+            )
+
 # Circle/spherical logic
 def area_circle(
     r: Decimal,
-    stdout: bool = False
+    stdout: bool = False,
+    stderr: bool = False
 ) -> Decimal:
+
+    _validate_nonnegative(r, stderr=stderr)
 
     output = pi() * r**2
 
@@ -18,8 +42,11 @@ def area_circle(
 
 def circumference_circle(
     r: Decimal,
-    stdout: bool = False
+    stdout: bool = False,
+    stderr: bool = False
 ) -> Decimal:
+
+    _validate_nonnegative(r, stderr=stderr)
 
     output = 2 * pi() * r
 
@@ -37,6 +64,8 @@ def volume_circular(
     shapes = ['cylinder', 'cone', 'sphere', 'hemisphere']
     
     shape = shape.lower()
+
+    _validate_nonnegative(args, stderr=stderr)
 
     if shape not in shapes:
         if stderr:
@@ -110,8 +139,12 @@ def perimeter_triangle(
     a: Decimal,
     b: Decimal,
     c: Decimal,
-    stdout: bool = False
+    stdout: bool = False,
+    stderr: bool = False
 ) -> Decimal:
+
+    # Error check
+    _validate_nonnegative(a, b, c, stderr=stderr)
 
     output = a + b + c
 
@@ -122,8 +155,11 @@ def perimeter_triangle(
 def area_triangle(
     b: Decimal,
     h: Decimal,
-    stdout: bool = False
+    stdout: bool = False,
+    stderr: bool = False
 ) -> Decimal:
+
+    _validate_nonnegative(b, h, stderr=stderr)
 
     output = Decimal('0.5') * b * h
 
@@ -132,14 +168,30 @@ def area_triangle(
     return output
 
 # Parallelogram logic
-def perimeter_parallelogram(a: Decimal, b: Decimal, stdout: bool = False) -> Decimal:
+def perimeter_parallelogram(
+    a: Decimal,
+    b: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(a, b, stderr=stderr)
+
     output = Decimal('2') * (a + b)
 
     if stdout:
         log._stdout(output)
     return output
 
-def area_parallelogram(b: Decimal, h: Decimal, stdout: bool = False) -> Decimal:
+def area_parallelogram(
+    b: Decimal,
+    h: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(b, h, stderr=stderr)
+
     output = b * h
 
     if stdout:
@@ -148,14 +200,33 @@ def area_parallelogram(b: Decimal, h: Decimal, stdout: bool = False) -> Decimal:
 
 # Trapezoid logic
 
-def perimeter_trapezoid(a: Decimal, b: Decimal, c: Decimal, d: Decimal, stdout = False) -> Decimal:
+def perimeter_trapezoid(
+    a: Decimal,
+    b: Decimal,
+    c: Decimal,
+    d: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(a, b, c, d, stderr=stderr)
+
     output = a + b + c + d
 
     if stdout:
         log._stdout(output)
     return output
 
-def area_trapezoid(a: Decimal, b: Decimal, h: Decimal, stdout: bool = False) -> Decimal:
+def area_trapezoid(
+    a: Decimal,
+    b: Decimal,
+    h: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(a, b, h, stderr=stderr)
+
     output = Decimal('1') / Decimal('2') * (a + b) * h
 
     if stdout:
@@ -164,14 +235,28 @@ def area_trapezoid(a: Decimal, b: Decimal, h: Decimal, stdout: bool = False) -> 
 
 # Square/quadrilateral logic
 
-def perimeter_square(s: Decimal, stdout: bool = False) -> Decimal:
+def perimeter_square(
+    s: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(s, stderr=stderr)
+
     output = Decimal('4') * s
 
     if stdout:
         log._stdout(output)
     return output
 
-def area_square(s: Decimal, stdout: bool = False) -> Decimal:
+def area_square(
+    s: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(s, stderr=stderr)
+
     output = s**Decimal('2')
 
     if stdout:
@@ -180,14 +265,30 @@ def area_square(s: Decimal, stdout: bool = False) -> Decimal:
 
 # Rectangle logic
 
-def perimeter_rect(l: Decimal, w: Decimal, stdout: bool = False) -> Decimal:
+def perimeter_rect(
+    l: Decimal,
+    w: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(l, w, stderr=stderr)
+
     output = Decimal('2') * (l + w)
 
     if stdout:
         log._stdout(output)
     return output
 
-def area_rect(l: Decimal, w: Decimal, stdout: bool = False) -> Decimal:
+def area_rect(
+    l: Decimal,
+    w: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(l, w, stderr=stderr)
+
     output = l * w
 
     if stdout:
@@ -196,14 +297,30 @@ def area_rect(l: Decimal, w: Decimal, stdout: bool = False) -> Decimal:
 
 # Polygon logic
 
-def perimeter_polygon(n: Decimal, s: Decimal, stdout: bool = False) -> Decimal:
+def perimeter_polygon(
+    n: Decimal,
+    s: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(n, s, stderr=stderr)
+
     output = n * s
 
     if stdout:
         log._stdout(output)
     return output
 
-def area_polygon(P: Decimal, a: Decimal, stdout: bool = False) -> Decimal:
+def area_polygon(
+    P: Decimal,
+    a: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(P, a, stderr=stderr)
+
     output = Decimal('1') / Decimal('2') * P * a
 
     if stdout:
@@ -211,28 +328,60 @@ def area_polygon(P: Decimal, a: Decimal, stdout: bool = False) -> Decimal:
     return output
 
 # Volume logic
-def volume_cube(a: Decimal, stdout: bool = False) -> Decimal:
+def volume_cube(
+    a: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(a, stderr=stderr)
+
     output = a**Decimal('3')
 
     if stdout:
         log._stdout(output)
     return output
 
-def volume_cuboid(l: Decimal, w: Decimal, h: Decimal, stdout: bool = False) -> Decimal:
+def volume_cuboid(
+    l: Decimal,
+    w: Decimal,
+    h: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(l, w, h, stderr=stderr)
+
     output = l * w * h
 
     if stdout:
         log._stdout(output)
     return output
 
-def volume_prism(A: Decimal, h: Decimal, stdout: bool = False) -> Decimal:
+def volume_prism(
+    A: Decimal,
+    h: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(A, h, stderr=stderr)
+
     output = A * h
 
     if stdout:
         log._stdout(output)
     return output
 
-def volume_pyramid(A: Decimal, h: Decimal, stdout: bool = False) -> Decimal:
+def volume_pyramid(
+    A: Decimal,
+    h: Decimal,
+    stdout: bool = False,
+    stderr: bool = False
+) -> Decimal:
+
+    _validate_nonnegative(A, h, stderr=stderr)
+
     output = Decimal('1') / Decimal('3') * 	  A * h
 
     if stdout:

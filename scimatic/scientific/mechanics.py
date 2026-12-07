@@ -36,9 +36,9 @@ class Mechanics:
         if self.mass <= 0:
             if stderr:
                 log._stderr(
-                    '💥 SciMatic failed [Scm-E0005].',
-                    '☝️ Reason: Variable mass is not a real number.',
-                    '💡 Tip: Change the mass to where it is a real number.',
+                    '💥 SciMatic failed [Scm-E0014].',
+                    '☝️ Reason: Variable mass is not a positive number.',
+                    '💡 Tip: Change the mass to where it is a positive number.',
                     '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0014%5D.md'
                 )
 

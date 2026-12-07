@@ -41,7 +41,7 @@ def dew_point(
         if stderr:
             logger._stderr(
                 '💥 SciMatic failed [Scm-E0014].',
-                '☝️ Reason: Relative Humidity(rh) is not a real number (rh ∉ ℝ).',
+                '☝️ Reason: Relative Humidity(rh) is not a positive or real number (rh ∉ ℝ or rh < 0).',
                 '💡 Tip: Change the rh value to a real number.',
                 '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0014%5D.md'
             )
@@ -52,13 +52,16 @@ def dew_point(
     td = (243.12 * y) / (17.62 - y)
 
     if temp not in ['c', 'f', 'k', 'r', 're']:
-        print('💥 SciMatic failed.')
-        print('')
-        print('☝️ Reason: Temperature unit does not exist or is not supported.')
-        print('💡 Tip: The supported temperatures are as follow:')
-        print('Celsius(c) Fahrenheit(f) Kelvin(k)')
-        print('Rankine(r) Reamur(re)')
-        raise ValueError('SI unit for temperature not found. Refer to the text above for more infirmation.')
+        if stderr:
+            logger._stderr(
+                '💥 SciMatic failed [Scm-E0005].',
+                '☝️ Reason: Temperature unit does not exist or is not supported.',
+                '💡 Tip: The supported temperatures are as follow: Celsius(c), Fahrenheit(f), Kelvin(k), Rankine(r), '
+                'Reamur(re)',
+                '🔗 Link: https://github.com/bingchiliingsacker-dot/IDS-Archive/blob/main/errors/SciMatic/%5BScm-E0005%5D.md'
+            )
+        raise ValueError('SI unit for temperature not found. If you cannot find what caused this, set stderr=True.')
+
     output = convert_temp(td, 'c', temp, stderr=stderr)
 
     if stdout:
