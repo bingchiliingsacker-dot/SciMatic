@@ -1,4 +1,5 @@
 from scimatic.c_engineering.logic_gates import XOR, AND, OR
+from .._logger import log
 
 def half_adder(
 	a: bool | int,
@@ -10,23 +11,23 @@ def half_adder(
 	COUT = AND(a, b, binary=binary)
 	
 	if stdout:
-		print(f'SUM: {SUM}')
-		print(f'COUT: {COUT}')
+		log._stdout(f'SUM: {SUM}')
+		log._stdout(f'COUT: {COUT}')
 	return SUM, COUT
 
 def full_adder(
 	x: bool | int,
 	y: bool | int,
-	z: bool | int,
+	CIN: bool | int,
 	binary: bool = False,
 	stdout: bool = False
 ) -> tuple[bool | int, bool | int]:
 	
 	#First step produces 4 variables a, b, c, d
-	a = XOR(y, z, binary=binary)
-	b = AND(y, z, binary=binary)
+	a = XOR(y, CIN, binary=binary)
+	b = AND(y, CIN, binary=binary)
 	c = AND(y, x, binary=binary)
-	d = AND(z, x, binary=binary)
+	d = AND(CIN, x, binary=binary)
 	
 	#Second step produces SUM and e
 	SUM = XOR(a, x, binary = binary)
@@ -36,6 +37,6 @@ def full_adder(
 	COUT = OR(d, e, binary=binary)
 	
 	if stdout:
-		print(f'SUM: {SUM}')
-		print(f'COUT: {COUT}')
+		log._stdout(f'SUM: {SUM}')
+		log._stdout(f'COUT: {COUT}')
 	return SUM, COUT

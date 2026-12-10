@@ -1,3 +1,5 @@
+from .._logger import log
+
 SEGMENTS = {
     # Numbers
     '0': (1, 1, 1, 1, 1, 1, 0),

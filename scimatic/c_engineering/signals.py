@@ -1,34 +1,25 @@
 from typing import AsyncGenerator
 from ..rs_scimatic import flicker
-import time
 import asyncio
+from .._logger import log
 
-async def delay(
-        vecbools: list[bool],
-        seconds: float,
-        binary: bool = False,
-        stdout: bool = False
+def delay(
+    vecbools: list[bool],
+    binary: bool = False,
+    stdout: bool = False
 ) -> list[bool | int]:
 
-    start = time.perf_counter()
-
     output = flicker.flick(vecbools, binary)
-
-    end = time.perf_counter()
-
-    elapsed = end - start
-
-    await asyncio.sleep(max(0, seconds - elapsed))
     
     if stdout:
-    	log._stdout(output)
+        log._stdout(output)
     return output
 
 async def pulse(
-        vecbools: list[bool],
-        iterations: int,
-        time_interval: float,
-        binary: bool = False
+    vecbools: list[bool],
+    iterations: int,
+    time_interval: float,
+    binary: bool = False
 ) -> AsyncGenerator[list[bool | int], None]:
 
     state = vecbools

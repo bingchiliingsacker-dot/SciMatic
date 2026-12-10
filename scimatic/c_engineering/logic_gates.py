@@ -1,3 +1,5 @@
+from .._logger import log
+
 def AND(
         bool1: bool | int,
         bool2: bool | int,
